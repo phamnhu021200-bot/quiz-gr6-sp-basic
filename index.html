@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang='vi'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1.0'>
+<title>Quiz Lop 6 - Thi Hien Tai Don | Global Success</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pri:#5e35b1;--dark:#4527a0;
+  --t1:#e65100;--t1b:#fff3e0;
+  --t2:#1565c0;--t2b:#e3f2fd;
+  --t3:#2e7d32;--t3b:#e8f5e9;
+  --acc:#f57f17;--ok:#2e7d32;--err:#c62828;
+  --bg:#f3e5f5;--white:#fff;--txt:#1a1a2e;--muted:#6d6875;
+}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);min-height:100vh;color:var(--txt)}
+
+/* ── START ── */
+#s0{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.s0card{background:var(--white);border-radius:24px;padding:44px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(94,53,177,.18)}
+.s0ico{font-size:62px;margin-bottom:16px}
+.s0card h1{font-size:22px;color:var(--dark);margin-bottom:5px}
+.s0card h2{font-size:13px;color:var(--muted);font-weight:400;margin-bottom:24px}
+.vong-row{display:flex;gap:10px;margin-bottom:22px}
+.vtag{flex:1;padding:10px;border-radius:10px;font-size:12px;font-weight:700;text-align:center}
+.vtag.v1{background:var(--t2b);color:var(--t2)}
+.vtag.v2{background:var(--t1b);color:var(--t1)}
+.vtag .vnum{font-size:18px;display:block;margin-bottom:2px}
+.infobox{background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:22px;text-align:left}
+.infobox p{font-size:13px;margin-bottom:6px}
+.infobox p:last-child{margin-bottom:0}
+.infobox b{color:var(--dark)}
+.inp{width:100%;padding:13px 14px;font-size:15px;border:2px solid #d1c4e9;border-radius:10px;outline:none;margin-bottom:14px;font-family:inherit;transition:border-color .2s}
+.inp:focus{border-color:var(--pri)}
+.btn-pri{width:100%;padding:15px;background:linear-gradient(135deg,var(--pri),var(--dark));color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:.8px;box-shadow:0 4px 14px rgba(94,53,177,.35);transition:transform .1s}
+.btn-pri:hover{transform:translateY(-2px)}
+
+/* ── THEORY ── */
+#s1{display:none;padding:20px 14px}
+.tpage{max-width:860px;margin:0 auto}
+.thdr{background:linear-gradient(135deg,var(--t2),var(--dark));color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:20px;text-align:center}
+.thdr .vbadge{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;margin-bottom:8px;letter-spacing:1px}
+.thdr h2{font-size:19px;margin-bottom:4px}
+.thdr p{font-size:13px;opacity:.85}
+
+.theory-cards{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:20px}
+.tcard{border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.tcard-hdr{padding:14px 18px;color:#fff;display:flex;align-items:center;gap:10px}
+.tcard-hdr .tico{font-size:22px}
+.tcard-hdr .ttitle{font-size:15px;font-weight:700}
+.tcard-hdr .tsub{font-size:12px;opacity:.85}
+.tcard.t1 .tcard-hdr{background:var(--t1)}
+.tcard.t2 .tcard-hdr{background:var(--t2)}
+.tcard.t3 .tcard-hdr{background:var(--t3)}
+.tcard-body{background:var(--white);padding:16px 18px}
+.def-box{background:var(--bg);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--txt);line-height:1.6}
+.def-box b{color:var(--dark)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.t1 .tag{background:var(--t1b);color:var(--t1)}
+.t2 .tag{background:var(--t2b);color:var(--t2)}
+.t3 .tag{background:var(--t3b);color:var(--t3)}
+.ex-list{font-size:13px;line-height:1.8;color:var(--muted)}
+.ex-list .hi{font-weight:700;font-style:normal}
+.t1 .hi{color:var(--t1)}
+.t2 .hi{color:var(--t2)}
+.t3 .hi{color:var(--t3)}
+
+.btn-startq{display:block;width:100%;max-width:360px;margin:0 auto 20px;padding:16px;background:linear-gradient(135deg,var(--t1),#bf360c);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:.8px;box-shadow:0 4px 14px rgba(230,81,0,.35);transition:transform .1s;text-align:center}
+.btn-startq:hover{transform:translateY(-2px)}
+
+/* ── QUIZ ── */
+#s2{display:none}
+.qhdr{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--t1),#bf360c);color:#fff;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2);gap:6px;flex-wrap:wrap}
+.sname{font-size:13px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmr{background:rgba(255,255,255,.2);border-radius:8px;padding:5px 13px;font-size:16px;font-weight:700;font-family:"Courier New",monospace;letter-spacing:2px}
+.tmr.warn{background:rgba(255,235,59,.4)}
+.tmr.danger{background:rgba(198,40,40,.7);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+.attp{font-size:12px;font-weight:700;background:rgba(255,255,255,.2);padding:5px 11px;border-radius:8px}
+
+.qwrap{max-width:800px;margin:0 auto;padding:18px 14px 90px}
+.pban{padding:11px 16px;border-radius:10px;margin:22px 0 12px;color:#fff;font-size:13px;font-weight:700}
+.pban.t1{background:var(--t1)}
+.pban.t2{background:var(--t2)}
+.pban.t3{background:var(--t3)}
+.pban .psub{font-weight:400;opacity:.9;font-size:12px;margin-top:2px}
+
+.qcard{background:var(--white);border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid transparent}
+.qcard.t1{border-left-color:var(--t1)}
+.qcard.t2{border-left-color:var(--t2)}
+.qcard.t3{border-left-color:var(--t3)}
+.qno{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.qcard.t1 .qno{color:var(--t1)}
+.qcard.t2 .qno{color:var(--t2)}
+.qcard.t3 .qno{color:var(--t3)}
+.qtask{font-size:12px;color:var(--muted);margin-bottom:6px;font-style:italic}
+.qsent{font-size:16px;font-weight:700;color:var(--txt);margin-bottom:12px;padding:10px 14px;background:var(--bg);border-radius:8px;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:6px}
+.olbl{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:background .15s,border-color .15s;user-select:none}
+.olbl:hover{background:var(--bg)}
+.olbl input[type=radio]{display:none}
+.obadge{width:26px;height:26px;border-radius:50%;background:var(--bg);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,color .15s}
+.qcard.t1 .obadge{color:var(--t1)}
+.qcard.t2 .obadge{color:var(--t2)}
+.qcard.t3 .obadge{color:var(--t3)}
+.olbl.chosen .obadge{color:#fff!important}
+.qcard.t1 .olbl.chosen .obadge{background:var(--t1)}
+.qcard.t2 .olbl.chosen .obadge{background:var(--t2)}
+.qcard.t3 .olbl.chosen .obadge{background:var(--t3)}
+.qcard.t1 .olbl.chosen{background:var(--t1b);border-color:var(--t1)}
+.qcard.t2 .olbl.chosen{background:var(--t2b);border-color:var(--t2)}
+.qcard.t3 .olbl.chosen{background:var(--t3b);border-color:var(--t3)}
+.otxt{font-size:14px}
+
+.sbar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:11px 18px;box-shadow:0 -2px 10px rgba(0,0,0,.1);display:flex;justify-content:center}
+.btn-nop{background:linear-gradient(135deg,var(--pri),var(--dark));color:#fff;border:none;border-radius:12px;padding:13px 52px;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.8px;box-shadow:0 4px 14px rgba(94,53,177,.35);transition:transform .1s}
+.btn-nop:hover{transform:translateY(-2px)}
+
+/* ── RESULTS ── */
+#s3{display:none;padding:18px 14px}
+.rwrap{max-width:640px;margin:0 auto}
+.rtop{background:var(--white);border-radius:20px;padding:32px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.rico{font-size:60px;margin-bottom:14px}
+.rname{font-size:15px;color:var(--muted);margin-bottom:8px}
+.rscore{font-size:52px;font-weight:800;color:var(--dark);margin-bottom:4px;line-height:1}
+.rscore span{font-size:20px;color:var(--muted);font-weight:400}
+.srow{display:flex;justify-content:center;gap:28px;margin:16px 0}
+.si .big{font-size:32px;font-weight:700}
+.si .lbl{font-size:12px;color:var(--muted)}
+.cn{color:var(--ok)}.wn{color:var(--err)}
+.att-badge{display:inline-block;background:var(--bg);border-radius:20px;padding:6px 18px;font-size:13px;font-weight:700;color:var(--pri);margin-bottom:12px}
+.rmsg{display:inline-block;padding:12px 26px;border-radius:12px;font-size:16px;font-weight:700;margin-top:4px}
+.rmsg.pass{background:#e8f5e9;color:var(--ok)}
+.rmsg.fail{background:#ffebee;color:var(--err)}
+.fail-note{font-size:13px;color:var(--muted);margin-top:10px}
+.btn-retry{margin-top:16px;padding:13px 38px;background:linear-gradient(135deg,var(--pri),var(--dark));color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(94,53,177,.3)}
+.part-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.ps{background:var(--bg);border-radius:10px;padding:12px 8px;text-align:center}
+.ps .pnum{font-size:20px;font-weight:700}
+.ps .plbl{font-size:11px;color:var(--muted)}
+.ps.t1 .pnum{color:var(--t1)}
+.ps.t2 .pnum{color:var(--t2)}
+.ps.t3 .pnum{color:var(--t3)}
+@media(max-width:500px){.part-scores{grid-template-columns:1fr}.srow{gap:16px}}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div id='s0'>
+  <div class='s0card'>
+    <div class='s0ico'>&#128218;</div>
+    <h1>Thi Hien Tai Don | Lop 6</h1>
+    <h2>Global Success &nbsp;|&nbsp; Bai Tap Nhan Biet</h2>
+    <div class='vong-row'>
+      <div class='vtag v1'>
+        <span class='vnum'>&#128218;</span>
+        Vong 1<br>Ly Thuyet
+      </div>
+      <div class='vtag v2'>
+        <span class='vnum'>&#9999;</span>
+        Vong 2<br>Bai Tap
+      </div>
+    </div>
+    <div class='infobox'>
+      <p>&#128203; <b>30 cau:</b> Dau hieu nhan biet, Chu ngu, Dong tu</p>
+      <p>&#9201; <b>Thoi gian:</b> 20 phut</p>
+      <p>&#9989; <b>Dieu kien qua:</b> Dung tu 27 cau tro len</p>
+      <p>&#128257; <b>Sai:</b> Hien thi lan lam lai, duoc lam lai</p>
+    </div>
+    <input class='inp' type='text' id='sname' placeholder='Nhap ten hoc sinh...' maxlength='50'/>
+    <button class='btn-pri' onclick='goTheory()'>VONG 1: XEM LY THUYET &#8594;</button>
+  </div>
+</div>
+
+<!-- THEORY / VONG 1 -->
+<div id='s1'>
+  <div class='tpage'>
+    <div class='thdr'>
+      <div class='vbadge'>VONG 1 / ROUND 1</div>
+      <h2>&#128218; ON TAP LY THUYET</h2>
+      <p>Doc ky 3 kien thuc nay truoc khi lam bai nhe!</p>
+    </div>
+    <div class='theory-cards'>
+
+      <!-- Card 1: Time signals -->
+      <div class='tcard t1'>
+        <div class='tcard-hdr'>
+          <span class='tico'>&#128336;</span>
+          <div>
+            <div class='ttitle'>DAU HIEU NHAN BIET THI HIEN TAI DON</div>
+            <div class='tsub'>Time Signals of Simple Present Tense</div>
+          </div>
+        </div>
+        <div class='tcard-body'>
+          <div class='def-box'>
+            <b>Thi Hien Tai Don</b> dien ta hanh dong <b>thuong xuyen, lap di lap lai</b> hoac su that hien nhien. Nhan biet qua cac tu/cum tu sau:
+          </div>
+          <p style='font-size:12px;font-weight:700;color:var(--t1);margin-bottom:6px'>Trang tu tan suat (Frequency Adverbs):</p>
+          <div class='tag-row t1'>
+            <span class='tag'>always</span>
+            <span class='tag'>usually</span>
+            <span class='tag'>often</span>
+            <span class='tag'>sometimes</span>
+            <span class='tag'>never</span>
+          </div>
+          <p style='font-size:12px;font-weight:700;color:var(--t1);margin-bottom:6px'>Cum tu chi thoi gian (Time Expressions):</p>
+          <div class='tag-row t1'>
+            <span class='tag'>every day</span>
+            <span class='tag'>every week</span>
+            <span class='tag'>every month</span>
+            <span class='tag'>every year</span>
+            <span class='tag'>on Sundays</span>
+            <span class='tag'>once a week</span>
+            <span class='tag'>twice a day</span>
+            <span class='tag'>three times a month</span>
+          </div>
+          <div class='ex-list t1'>
+            Vd: She <em class='hi'>always</em> goes to school by bus.<br>
+            Vd: He plays football <em class='hi'>every Saturday</em>.<br>
+            Vd: We go to the cinema <em class='hi'>once a month</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Subject -->
+      <div class='tcard t2'>
+        <div class='tcard-hdr'>
+          <span class='tico'>&#128100;</span>
+          <div>
+            <div class='ttitle'>CHU NGU (SUBJECT)</div>
+            <div class='tsub'>Who / What does the action?</div>
+          </div>
+        </div>
+        <div class='tcard-body'>
+          <div class='def-box'>
+            <b>Chu ngu</b> la danh tu hoac dai tu chi <b>nguoi / vat thuc hien hanh dong</b>. Chu ngu thuong dung o <b>dau cau</b>, truoc dong tu.
+          </div>
+          <p style='font-size:12px;font-weight:700;color:var(--t2);margin-bottom:6px'>Dai tu (Pronouns):</p>
+          <div class='tag-row t2'>
+            <span class='tag'>I</span>
+            <span class='tag'>You</span>
+            <span class='tag'>He</span>
+            <span class='tag'>She</span>
+            <span class='tag'>It</span>
+            <span class='tag'>We</span>
+            <span class='tag'>They</span>
+          </div>
+          <p style='font-size:12px;font-weight:700;color:var(--t2);margin-bottom:6px'>Danh tu / cum danh tu (Nouns):</p>
+          <div class='tag-row t2'>
+            <span class='tag'>My father</span>
+            <span class='tag'>The students</span>
+            <span class='tag'>Tom and Lan</span>
+            <span class='tag'>The cat</span>
+          </div>
+          <div class='ex-list t2'>
+            Vd: <em class='hi'>My father</em> works in a hospital.<br>
+            Vd: <em class='hi'>The students</em> study hard every day.<br>
+            Vd: <em class='hi'>Nam and Lan</em> walk to school.
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Verb -->
+      <div class='tcard t3'>
+        <div class='tcard-hdr'>
+          <span class='tico'>&#128295;</span>
+          <div>
+            <div class='ttitle'>DONG TU CHINH (MAIN VERB)</div>
+            <div class='tsub'>What action is performed?</div>
+          </div>
+        </div>
+        <div class='tcard-body'>
+          <div class='def-box'>
+            <b>Dong tu</b> chi <b>hanh dong hoac trang thai</b>. Trong Thi Hien Tai Don:<br>
+            - He / She / It: them <b>-s / -es</b> vao dong tu<br>
+            - I / You / We / They: giu nguyen dong tu
+          </div>
+          <p style='font-size:12px;font-weight:700;color:var(--t3);margin-bottom:6px'>Vi du dong tu thuong gap:</p>
+          <div class='tag-row t3'>
+            <span class='tag'>go &#8594; goes</span>
+            <span class='tag'>play &#8594; plays</span>
+            <span class='tag'>study &#8594; studies</span>
+            <span class='tag'>watch &#8594; watches</span>
+            <span class='tag'>read &#8594; reads</span>
+            <span class='tag'>live &#8594; lives</span>
+            <span class='tag'>cook &#8594; cooks</span>
+            <span class='tag'>have &#8594; has</span>
+          </div>
+          <div class='ex-list t3'>
+            Vd: My father <em class='hi'>works</em> in a hospital.<br>
+            Vd: She <em class='hi'>brushes</em> her teeth twice a day.<br>
+            Vd: They <em class='hi'>live</em> in a small house.
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class='btn-startq' onclick='startQuiz()'>&#9654; VONG 2: BAT DAU LAM BAI (30 CAU)</button>
+  </div>
+</div>
+
+<!-- QUIZ / VONG 2 -->
+<div id='s2'>
+  <div class='qhdr'>
+    <div class='sname'>&#128100; <span id='dname'></span></div>
+    <div class='tmr' id='tmr'>&#9201; 20:00</div>
+    <div class='attp' id='attp'>Lan 1</div>
+  </div>
+  <div class='qwrap' id='qwrap'></div>
+  <div class='sbar'>
+    <button class='btn-nop' onclick='confirmSubmit()'>&#128228; NOP BAI</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id='s3'>
+  <div class='rwrap'>
+    <div class='rtop'>
+      <div class='rico' id='rico'>&#127881;</div>
+      <div class='rname' id='rname'></div>
+      <div class='att-badge' id='abadge'>Lan thu: 1</div>
+      <div class='rscore' id='rscore'>0 <span>/ 30</span></div>
+      <div class='srow'>
+        <div class='si'><div class='big cn' id='cc'>0</div><div class='lbl'>&#9989; Cau Dung</div></div>
+        <div class='si'><div class='big wn' id='wc'>0</div><div class='lbl'>&#10060; Cau Sai</div></div>
+      </div>
+      <div class='part-scores'>
+        <div class='ps t1'><div class='pnum' id='p1s'>0/10</div><div class='plbl'>Dau hieu</div></div>
+        <div class='ps t2'><div class='pnum' id='p2s'>0/10</div><div class='plbl'>Chu ngu</div></div>
+        <div class='ps t3'><div class='pnum' id='p3s'>0/10</div><div class='plbl'>Dong tu</div></div>
+      </div>
+      <br>
+      <div class='rmsg' id='rmsg'></div>
+      <p class='fail-note' id='fnote' style='display:none'></p>
+      <button class='btn-retry' id='rbtn' onclick='retryQuiz()' style='display:none'>&#128257; LAM LAI BAI</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var Q = [
+  // PHAN 1: Dau hieu nhan biet (Q0-9)
+  {p:1,s:"She always goes to school by bus.",o:["goes","school","always","She"],a:2},
+  {p:1,s:"They usually have lunch at noon.",o:["They","usually","lunch","noon"],a:1},
+  {p:1,s:"He plays football every Saturday.",o:["He","plays","football","every Saturday"],a:3},
+  {p:1,s:"We go to the market once a week.",o:["market","go","We","once a week"],a:3},
+  {p:1,s:"She sometimes reads books in the evening.",o:["reads","sometimes","books","evening"],a:1},
+  {p:1,s:"My father never watches TV at night.",o:["watches","TV","never","My father"],a:2},
+  {p:1,s:"Nam often does his homework after school.",o:["Nam","often","does","homework"],a:1},
+  {p:1,s:"The children play in the park every afternoon.",o:["every afternoon","children","play","in"],a:0},
+  {p:1,s:"My mother cooks dinner twice a day.",o:["My mother","dinner","twice a day","cooks"],a:2},
+  {p:1,s:"Once a month, he visits his grandparents.",o:["he","visits","Once a month","grandparents"],a:2},
+  // PHAN 2: Chu ngu (Q10-19)
+  {p:2,s:"My father works in a hospital.",o:["My father","works","hospital","in"],a:0},
+  {p:2,s:"The students study hard every day.",o:["study","hard","every day","The students"],a:3},
+  {p:2,s:"She usually plays the piano on weekends.",o:["usually","She","plays","piano"],a:1},
+  {p:2,s:"Tom and Jerry are best friends.",o:["Tom and Jerry","are","best","friends"],a:0},
+  {p:2,s:"My parents go to work by motorbike.",o:["work","motorbike","go","My parents"],a:3},
+  {p:2,s:"The cat sleeps on the sofa every night.",o:["The cat","sleeps","sofa","night"],a:0},
+  {p:2,s:"I always brush my teeth before bed.",o:["always","brush","I","teeth"],a:2},
+  {p:2,s:"Nam and Lan walk to school every morning.",o:["school","morning","walk","Nam and Lan"],a:3},
+  {p:2,s:"His teacher explains the lesson clearly.",o:["explains","lesson","clearly","His teacher"],a:3},
+  {p:2,s:"We often eat lunch together at school.",o:["often","eat","We","together"],a:2},
+  // PHAN 3: Dong tu (Q20-29)
+  {p:3,s:"She goes to school by bus every day.",o:["She","goes","school","every day"],a:1},
+  {p:3,s:"My father works in a hospital.",o:["My father","hospital","works","in"],a:2},
+  {p:3,s:"The students study hard every day.",o:["The students","hard","every day","study"],a:3},
+  {p:3,s:"Tom plays football after school.",o:["Tom","plays","football","school"],a:1},
+  {p:3,s:"She brushes her teeth twice a day.",o:["She","teeth","twice","brushes"],a:3},
+  {p:3,s:"We have English class on Mondays.",o:["We","have","English","Mondays"],a:1},
+  {p:3,s:"He reads books in the library every week.",o:["library","books","He","reads"],a:3},
+  {p:3,s:"My mother cooks dinner at 6 p.m.",o:["My mother","dinner","cooks","6 p.m."],a:2},
+  {p:3,s:"They live in a small house near the school.",o:["They","live","house","school"],a:1},
+  {p:3,s:"Lan watches cartoons on TV every evening.",o:["Lan","cartoons","TV","watches"],a:3}
+];
+
+var LB = ['A','B','C','D'];
+var sName='', tLeft=1200, tInt=null, done=false, ua=[], attempt=0;
+
+var TASKS = ['','Dau hieu nhan biet cua thi Hien Tai Don trong cau la?','Chu ngu cua cau la?','Dong tu chinh trong cau la?'];
+var PARTCLS = ['','t1','t2','t3'];
+var PARTNAMES = ['','Phan 1: Dau Hieu Nhan Biet (Cau 1-10)','Phan 2: Tim Chu Ngu (Cau 11-20)','Phan 3: Tim Dong Tu (Cau 21-30)'];
+
+function goTheory() {
+  var inp = document.getElementById('sname');
+  var n = inp.value.trim();
+  if (!n) { inp.style.borderColor='#c62828'; inp.placeholder='Nhap ten truoc!'; inp.focus(); return; }
+  sName = n;
+  document.getElementById('dname').textContent = n;
+  document.getElementById('s0').style.display = 'none';
+  document.getElementById('s1').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function startQuiz() {
+  attempt++;
+  done = false;
+  tLeft = 1200;
+  ua = [];
+  document.getElementById('s1').style.display = 'none';
+  document.getElementById('s2').style.display = 'block';
+  document.getElementById('tmr').textContent = '&#9201; 20:00';
+  document.getElementById('tmr').className = 'tmr';
+  document.getElementById('attp').textContent = 'Lan ' + attempt;
+  buildQ();
+  startTimer();
+  window.scrollTo(0,0);
+}
+
+function buildQ() {
+  var wrap = document.getElementById('qwrap');
+  var html = '';
+  var curP = 0;
+  for (var i=0; i<Q.length; i++) {
+    var q = Q[i];
+    if (q.p !== curP) {
+      curP = q.p;
+      var cls = PARTCLS[curP];
+      html += '<div class="pban ' + cls + '">' + PARTNAMES[curP] + '<div class="psub">' + TASKS[curP] + '</div></div>';
+    }
+    var pcls = PARTCLS[q.p];
+    html += '<div class="qcard ' + pcls + '">';
+    html += '<div class="qno">Cau ' + (i+1) + ' / 30</div>';
+    html += '<div class="qtask">' + TASKS[q.p] + '</div>';
+    html += '<div class="qsent">' + q.s + '</div>';
+    html += '<div class="opts">';
+    for (var j=0; j<q.o.length; j++) {
+      html += '<label class="olbl" id="lb' + i + '_' + j + '" onclick="pick(' + i + ',' + j + ')">';
+      html += '<input type="radio" name="q' + i + '" value="' + j + '">';
+      html += '<span class="obadge">' + LB[j] + '</span>';
+      html += '<span class="otxt">' + q.o[j] + '</span>';
+      html += '</label>';
+    }
+    html += '</div></div>';
+  }
+  wrap.innerHTML = html;
+}
+
+function pick(qi, oi) {
+  for (var j=0;j<4;j++) { var l=document.getElementById('lb'+qi+'_'+j); if(l) l.classList.remove('chosen'); }
+  var c=document.getElementById('lb'+qi+'_'+oi); if(c) c.classList.add('chosen');
+  var r=document.querySelector('input[name="q'+qi+'"][value="'+oi+'"]'); if(r) r.checked=true;
+}
+
+function startTimer() {
+  if (tInt) clearInterval(tInt);
+  tInt = setInterval(function(){
+    tLeft--;
+    var m=Math.floor(tLeft/60), s=tLeft%60;
+    var tb=document.getElementById('tmr');
+    tb.textContent = '&#9201; '+pad(m)+':'+pad(s);
+    if (tLeft<=60) tb.className='tmr danger';
+    else if (tLeft<=300) tb.className='tmr warn';
+    if (tLeft<=0){clearInterval(tInt);submitQ();}
+  },1000);
+}
+function pad(n){return n<10?'0'+n:''+n;}
+
+function confirmSubmit() {
+  var bl=[];
+  for(var i=0;i<Q.length;i++){if(!document.querySelector('input[name="q'+i+'"]:checked')) bl.push(i+1);}
+  var msg = bl.length>0 ? 'Con '+bl.length+' cau chua tra loi. Van nop bai?' : 'Nop bai? Sau khi nop khong the sua.';
+  if(confirm(msg)) submitQ();
+}
+
+function submitQ() {
+  if(done) return;
+  done=true;
+  clearInterval(tInt);
+  var ok=0; ua=[];
+  var p1ok=0, p2ok=0, p3ok=0;
+  for(var i=0;i<Q.length;i++){
+    var s=document.querySelector('input[name="q'+i+'"]:checked');
+    var v=s?parseInt(s.value):-1;
+    ua.push(v);
+    if(v===Q[i].a){ok++; if(Q[i].p===1) p1ok++; else if(Q[i].p===2) p2ok++; else p3ok++;}
+  }
+  showRes(ok, p1ok, p2ok, p3ok);
+}
+
+function showRes(ok, p1ok, p2ok, p3ok) {
+  document.getElementById('s2').style.display='none';
+  document.getElementById('s3').style.display='block';
+  var wr=30-ok, pass=ok>=27;
+  document.getElementById('rico').innerHTML = pass?'&#127881;':'&#128517;';
+  document.getElementById('rname').textContent = sName;
+  document.getElementById('abadge').textContent = 'Lan thu: ' + attempt;
+  document.getElementById('rscore').innerHTML = ok+' <span>/ 30</span>';
+  document.getElementById('cc').textContent=ok;
+  document.getElementById('wc').textContent=wr;
+  document.getElementById('p1s').textContent=p1ok+'/10';
+  document.getElementById('p2s').textContent=p2ok+'/10';
+  document.getElementById('p3s').textContent=p3ok+'/10';
+  var msg=document.getElementById('rmsg');
+  var fnote=document.getElementById('fnote');
+  if(pass){
+    msg.className='rmsg pass';
+    msg.innerHTML='&#9989; Xuat sac! Ban da qua bai!';
+    fnote.style.display='none';
+    document.getElementById('rbtn').style.display='none';
+  } else {
+    msg.className='rmsg fail';
+    msg.innerHTML='&#10060; Sai '+wr+' cau - Chua qua!';
+    fnote.style.display='block';
+    fnote.textContent='Can dung it nhat 27/30. Hay on lai ly thuyet va lam lai bai nhe!';
+    document.getElementById('rbtn').style.display='inline-block';
+  }
+  window.scrollTo(0,0);
+}
+
+function retryQuiz() {
+  document.getElementById('s3').style.display='none';
+  startQuiz();
+}
+
+document.getElementById('sname').addEventListener('keydown',function(e){if(e.key==='Enter') goTheory();});
+</script>
+</body>
+</html>
